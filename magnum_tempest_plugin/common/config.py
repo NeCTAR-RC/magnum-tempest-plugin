@@ -101,6 +101,11 @@ class Config(object):
         cls.image_id = CONF.magnum.image_id
 
     @classmethod
+    def set_labels(cls, config):
+        cls.labels = \
+            CONF.magnum.get('labels', None)
+
+    @classmethod
     def set_nic_id(cls, config):
         if 'nic_id' not in CONF.magnum:
             raise Exception('config missing nic_id key')

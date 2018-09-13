@@ -498,6 +498,7 @@ def valid_cluster_template(is_public=False):
         flavor_id=config.Config.flavor_id,
         public=is_public,
         dns_nameserver=config.Config.dns_nameserver,
+        labels=config.Config.labels,
         master_flavor_id=master_flavor_id,
         coe=config.Config.coe,
         cluster_distro=None,
