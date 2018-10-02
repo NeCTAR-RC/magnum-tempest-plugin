@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a14aad5_b4c19844",
+        "filename": "magnum_tempest_plugin/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2018-10-02T22:44:42Z",
+      "side": 0,
+      "message": "couldn\u0027t this just be changed to [] ?",
+      "range": {
+        "startLine": 107,
+        "startChar": 64,
+        "endLine": 107,
+        "endChar": 68
+      },
+      "revId": "79c5cb3f58b3e889c792b814d3a8fbbadb7bd13f",
+      "serverId": "f182a8af-62ca-4ceb-ab81-14f8fec9c6c5",
+      "unresolved": false
+    }
+  ]
+}
