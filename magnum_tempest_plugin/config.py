@@ -74,4 +74,7 @@ MagnumGroup = [
     cfg.BoolOpt("copy_logs",
                 default=True,
                 help="Specify whether to copy nova server logs on failure."),
+
+    cfg.StrOpt("network_driver",
+               help="Network Driver"),
 ]

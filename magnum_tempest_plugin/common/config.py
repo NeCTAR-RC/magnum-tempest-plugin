@@ -166,6 +166,10 @@ class Config(object):
         cls.copy_logs = str(CONF.magnum.copy_logs).lower() == 'true'
 
     @classmethod
+    def set_network_driver(cls, config):
+        cls.network_driver = CONF.magnum.get('network_driver', None)
+
+    @classmethod
     def setUp(cls):
         cls.set_admin_creds(config)
         cls.set_user_creds(config)
@@ -186,3 +190,4 @@ class Config(object):
         cls.set_csr_location(config)
         cls.set_dns_nameserver(config)
         cls.set_copy_logs(config)
+        cls.set_network_driver(config)

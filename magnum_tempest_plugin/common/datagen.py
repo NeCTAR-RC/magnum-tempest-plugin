@@ -500,6 +500,7 @@ def valid_cluster_template(is_public=False):
         dns_nameserver=config.Config.dns_nameserver,
         master_flavor_id=master_flavor_id,
         coe=config.Config.coe,
+        network_driver=config.Config.network_driver,
         cluster_distro=None,
         external_network_id=config.Config.nic_id,
         http_proxy=None, https_proxy=None,
