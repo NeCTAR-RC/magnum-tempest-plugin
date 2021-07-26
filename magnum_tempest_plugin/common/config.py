@@ -120,6 +120,10 @@ class Config(object):
         cls.labels = labels
 
     @classmethod
+    def set_floating_ip_enabled(cls, config):
+        cls.floating_ip_enabled = CONF.magnum.floating_ip_enabled
+
+    @classmethod
     def set_nic_id(cls, config):
         if 'nic_id' not in CONF.magnum:
             raise Exception('config missing nic_id key')
@@ -186,3 +190,4 @@ class Config(object):
         cls.set_csr_location(config)
         cls.set_dns_nameserver(config)
         cls.set_copy_logs(config)
+        cls.set_floating_ip_enabled(config)

@@ -356,7 +356,8 @@ def cluster_template_data(**kwargs):
         "master_flavor_id": data_utils.rand_name('cluster'),
         "external_network_id": config.Config.nic_id,
         "keypair_id": data_utils.rand_name('cluster'),
-        "image_id": data_utils.rand_name('cluster')
+        "image_id": data_utils.rand_name('cluster'),
+        "floating_ip_enabled": True
     }
 
     data.update(kwargs)
@@ -506,6 +507,7 @@ def valid_cluster_template(is_public=False):
         no_proxy=None, network_driver=None,
         volume_driver=None, labels=config.Config.labels,
         docker_storage_driver=config.Config.docker_storage_driver,
+        floating_ip_enabled=config.Config.floating_ip_enabled,
         tls_disabled=False)
 
 

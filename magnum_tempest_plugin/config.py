@@ -74,4 +74,7 @@ MagnumGroup = [
     cfg.BoolOpt("copy_logs",
                 default=True,
                 help="Specify whether to copy nova server logs on failure."),
+    cfg.BoolOpt("floating_ip_enabled",
+                help="Indicates whether created Clusters should have a "
+                "floating ip"),
 ]
