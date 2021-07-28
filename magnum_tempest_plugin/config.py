@@ -77,4 +77,7 @@ MagnumGroup = [
     cfg.BoolOpt("floating_ip_enabled",
                 help="Indicates whether created Clusters should have a "
                 "floating ip"),
+    cfg.BoolOpt("master_lb_enabled",
+               help="Indicates whether created Clusters should have a load "
+               "balancer for master nodes or not."),
 ]

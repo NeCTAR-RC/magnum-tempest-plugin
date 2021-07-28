@@ -508,6 +508,7 @@ def valid_cluster_template(is_public=False):
         volume_driver=None, labels=config.Config.labels,
         docker_storage_driver=config.Config.docker_storage_driver,
         floating_ip_enabled=config.Config.floating_ip_enabled,
+        master_lb_enabled=config.Config.master_lb_enabled,
         tls_disabled=False)
 
 
