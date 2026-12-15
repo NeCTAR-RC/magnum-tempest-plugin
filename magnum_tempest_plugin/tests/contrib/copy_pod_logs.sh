@@ -15,7 +15,17 @@
 set -o xtrace
 
 LOG_DIR="/tmp/magnum-nodes/kubernetes/"
-KUBECTL="/opt/stack/bin/kubectl --kubeconfig /tmp/magnum-nodes/kube.conf"
+# NOTE: devstack installs kubectl under /opt/stack/bin. Outside of devstack
+# set KUBECTL_BIN, or have kubectl available on PATH.
+KUBECTL_BIN="${KUBECTL_BIN:-/opt/stack/bin/kubectl}"
+if [ ! -x "${KUBECTL_BIN}" ]; then
+    KUBECTL_BIN=$(command -v kubectl)
+fi
+if [ -z "${KUBECTL_BIN}" ]; then
+    echo "ERROR: kubectl not found, set KUBECTL_BIN or add it to PATH"
+    exit 1
+fi
+KUBECTL="${KUBECTL_BIN} --kubeconfig /tmp/magnum-nodes/kube.conf"
 
 function gather_kube_logs {
     ${KUBECTL} get all -A -o wide > ${LOG_DIR}/kubectl_get_all
