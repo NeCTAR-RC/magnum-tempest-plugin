@@ -70,10 +70,12 @@ done
 gather_kube_logs
 
 # NOTE(mnasiadka): Fail if any pod is not Running
-FAILED_PODS=$(${KUBECTL} get pods -A --field-selector=status.phase!=Running)
+# Pods that ran to completion (Succeeded), such as finished CronJob runs,
+# are healthy and are not counted as failures.
+FAILED_PODS=$(${KUBECTL} get pods -A --field-selector=status.phase!=Running,status.phase!=Succeeded)
 
 if [ ! -z "${FAILED_PODS}" ]; then
-    echo "ERROR: Detected pods in state other than Running"
+    echo "ERROR: Detected pods in state other than Running or Succeeded"
     echo ${FAILED_PODS}
     exit 1
 fi
